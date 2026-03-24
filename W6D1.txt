@@ -1,0 +1,43 @@
+-- CONSEGNA 1
+ SELECT * FROM dimproduct
+-- CONSEGNA 2
+SELECT ProductKey, ProductAlternateKey, EnglishProductName AS ProductName, Color, StandardCost, 
+FinishedGoodsFlag AS 'IsVendible'
+FROM dimproduct
+-- CONSEGNA 3
+SELECT ProductKey, ProductAlternateKey, EnglishProductName, Color, StandardCost, 
+ FinishedGoodsFlag AS 'IsVendible'
+FROM dimproduct
+WHERE FinishedGoodsFlag = 1
+-- CONSEGNA 4
+SELECT ProductKey, ModelName AS Model,
+EnglishProductName AS ProductName ,
+StandardCost, ListPrice
+FROM dimproduct
+WHERE ProductAlternateKey 
+LIKE 'FR%' OR
+ProductAlternateKey LIKE 'BK%'
+-- CONSEGNA 5
+SELECT ProductKey, ModelName AS Model,
+ EnglishProductName AS ProductName ,
+StandardCost, ListPrice, ListPrice - StandardCost AS Markup
+FROM dimproduct
+WHERE ProductAlternateKey 
+LIKE 'FR%' OR
+ProductAlternateKey LIKE 'BK%'
+-- CONSEGNA 6
+SELECT EnglishProductName AS ProductName
+FROM dimproduct
+WHERE FinishedGoodsFlag = 1
+AND ListPrice BETWEEN 1000 AND 2000
+-- CONSEGNA 7
+ SELECT * FROM dimemployee
+-- CONSEGNA 8
+SELECT FirstName, LastName
+ FROM dimemployee
+ WHERE SalesPersonFlag = 1
+-- CONSEGNA 9
+SELECT SalesOrderNumber AS Transazioni, SalesAmount - TotalProductCost AS Profitto 
+FROM factresellersales
+WHERE ProductKey IN (597, 598, 477, 214)
+AND OrderDate >= '2020-01-01'
